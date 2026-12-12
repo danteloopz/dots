@@ -11,15 +11,7 @@ SAVEHIST=10000000
 HISTFILE="~/.cache/zsh/history"
 
 # Load aliases
-
-r() {
-	g++ -std=c++20 -Wall -Wextra -Wshadow -g -o solv $1 && cat inp | ./solv
-}
-
-d() {
-	g++ -std=c++20 -Wall -Wextra -Wshadow -g -o solv $1 && gdb solv -ex "tui enable" -ex "start < inp"
-}
-
+#
 # Verbosity and settings that you pretty much just always are going to want.
 alias \
 	cp="cp -iv" \
@@ -85,7 +77,13 @@ bindkey -M visual '^[[P' vi-delete
 source /usr/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh 2>/dev/null
 # eval "$(ssh-agent -s)" 1>/dev/null # Start ssh-agent
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/dante/.lmstudio/bin"
-# End of LM Studio CLI section
+export PATH="$PATH:/home/dante/.cargo/bin"
 
+
+r() {
+	 g++ -std=c++20 -Wextra -Wshadow -fsanitize=address,undefined -Wall -g $1 -o solv && cat inp | ./solv
+}
+
+d() {
+	 g++ -std=c++20 -Wextra -Wshadow -fsanitize=address,undefined -Wall -g $1 -o solv && gdb ./solv -ex "tui enable" -ex "start < inp"
+}
